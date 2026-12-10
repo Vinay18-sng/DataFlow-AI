@@ -1,0 +1,19 @@
+# Avoid shipping secrets, cached state, virtual environments and private data.
+.git
+.github
+.venv
+.venv-model
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.env
+.env
+*.db
+*.sqlite
+*.sqlite3
+data/
+models/
+artifacts/
+mlruns/
+phase30_temp/
+phase30_fixed/

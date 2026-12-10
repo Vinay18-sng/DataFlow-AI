@@ -1,0 +1,7 @@
+
+services:
+  kafka:
+    image: apache/kafka:4.4.0
+    container_name: dataflow-kafka
+    ports:
+      - "127.0.0.1:9092:9092"

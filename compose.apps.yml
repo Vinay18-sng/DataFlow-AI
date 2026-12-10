@@ -1,0 +1,34 @@
+# Separate from existing docker-compose.yml (Kafka). Does not change your Kafka service.
+name: dataflow-apps
+services:
+  api:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+    command: ["python", "-m", "uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    working_dir: /app
+    volumes:
+      - ./models:/app/models:ro
+      - ./data:/app/data:ro
+      - ./artifacts:/app/artifacts:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+    command: ["python", "-m", "streamlit", "run", "dashboard/app.py", "--server.address", "0.0.0.0", "--server.port", "8501", "--server.headless", "true"]
+    working_dir: /app
+    environment:
+      DATAFLOW_API_URL: http://api:8000
+    volumes:
+      - ./models:/app/models:ro
+      - ./data:/app/data:ro
+      - ./artifacts:/app/artifacts:ro
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      - api
+    restart: unless-stopped
